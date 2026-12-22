@@ -1313,7 +1313,7 @@ form .primary {
     --zoom-x: 0px;
     --zoom-y: 35svh;
     --zoom-scale: 2.85;
-    --devotional-duration: 6.15s;
+    --devotional-duration: 4.15s;
     outline: none;
   }
   html.sealed
