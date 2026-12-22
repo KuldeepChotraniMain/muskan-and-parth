@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280">
+<defs>
+  <path id="heart" d="M160 272C140 252 8 172 8 91C8 3 109-19 160 49C211-19 312 3 312 91C312 172 180 252 160 272Z"/>
+  <linearGradient id="edge" x2=".78" y2=".7"><stop stop-color="#a55817"/><stop offset=".33" stop-color="#eac168"/><stop offset=".63" stop-color="#ad6d22"/><stop offset=".85" stop-color="#f2d493"/><stop offset="1" stop-color="#a05f1c"/></linearGradient>
+  <radialGradient id="wash"><stop stop-color="#fffbf0"/><stop offset=".85" stop-color="#fff4e1"/><stop offset="1" stop-color="#f9deba"/></radialGradient>
+</defs>
+<use href="#heart" fill="url(#wash)" stroke="url(#edge)" stroke-width="4"/>
+<use href="#heart" fill="none" stroke="url(#edge)" stroke-width="1.3" stroke-dasharray="2 3" transform="translate(8 7) scale(.95)"/>
+</svg>
