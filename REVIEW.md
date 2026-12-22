@@ -54,4 +54,4 @@ No host number was supplied. Guests can copy a reply or choose their host in Wha
 
 ## Soundtrack
 
-The supplied Tuu MP3 is bundled as `assets/audio/tuu.mp3`. It starts with the invitation opening, loops throughout the page, and uses the music button to pause or resume. Playback starts from a guest interaction to support browser audio permissions. Replaying the opening preserves a guest’s pause choice.
+The supplied WhatsApp audio is bundled as `assets/audio/wedding-music.mp3`. It starts with the invitation opening, loops throughout the page, and uses the music button to pause or resume. Playback starts from a guest interaction to support browser audio permissions. Replaying the opening preserves a guest’s pause choice.

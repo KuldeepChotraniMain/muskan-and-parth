@@ -59,17 +59,9 @@ async function check(browser, width, height, mode) {
     await p.goto('http://127.0.0.1:' + site.address().port)
     await p.evaluate(() => document.fonts.ready)
     assert.equal(await p.evaluate(() => document.body.scrollWidth), width)
-    await css('.cover-sheet:not(.right-leaf) .couple img').evaluate((el) =>
-      Promise.all(el.getAnimations().map((a) => a.finished)),
-    )
     await pic('cover')
     assert.equal((await css('#cover').boundingBox()).height, height)
-    assert.equal((await css('.cover-sheet:not(.right-leaf) .couple img').boundingBox()).height, height)
-    const art = await css('.cover-sheet:not(.right-leaf) .couple img').evaluate((img) => img.currentSrc)
-    assert(art.endsWith(width > height ? 'cover-wide.webp' : 'cover-phone.webp'))
-    assert(
-      (await css('.cover-sheet:not(.right-leaf) .lettering .names').textContent()).includes('Muskan'),
-    )
+    assert((await css('#cover').textContent()).includes('Wedding Invitation'))
     const touchSession = touch ? await ctx.newCDPSession(p) : null
     const gesture = async (points) => {
       if (touch) {
@@ -95,7 +87,10 @@ async function check(browser, width, height, mode) {
     else await hit('#open')
     await css('#cover').waitFor({ state: 'hidden' })
     assert.equal(await p.evaluate(() => scrollY), 0)
+    assert(await css('.ganpati').evaluate((image) => image.complete && image.naturalWidth > 0))
+    assert((await css('.date-title .names').textContent()).includes('Muskan'))
     await pic('open')
+    await css('#scratch-tip').waitFor({ timeout: 12000 })
     const tip = await css('#scratch-tip').boundingBox()
     assert(
       tip.y + tip.height <= height + 2,
@@ -252,7 +247,7 @@ async function check(browser, width, height, mode) {
     assert(await visible('#cover'))
     await p.mouse.click(width / 2, height / 2)
     await css('#cover').waitFor({ state: 'hidden' })
-    assert(await visible('#scratch-tip'))
+    await css('#scratch-tip').waitFor({ timeout: 12000 })
     assert(!(await visible('#save')))
     if (mode === 'drag') {
       const b = await css('#heart').boundingBox()

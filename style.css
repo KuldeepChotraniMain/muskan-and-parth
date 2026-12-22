@@ -889,10 +889,9 @@ form .primary {
   margin-left: -2%;
 }
 
-/* Two hinged panels share a painted cover. Keep the portrait's proportions
-   and put the type in the sky at every breakpoint. */
+/* Two hinged panels open when the ribbon is released. */
 #cover {
-  --knot: 82%;
+  --knot: 51%;
   --bow: min(17.2dvh, 26vw, 220px);
   position: fixed;
   inset: 0;
@@ -909,8 +908,6 @@ form .primary {
   cursor: pointer;
 }
 .cover-sheet,
-.couple,
-.couple img,
 .glints,
 .book-view,
 .intro {
@@ -924,7 +921,9 @@ form .primary {
   transform-origin: left center;
 
   backface-visibility: hidden;
-  background: #fae0d2;
+  background:
+    linear-gradient(transparent 34%, #3e142c22 49%, #40112989 63%, transparent 92%),
+    #fae0d2 url(assets/art/gates.webp) center / cover no-repeat;
   overflow: hidden;
 }
 .cover-sheet:has(+ .right-leaf) {
@@ -934,34 +933,18 @@ form .primary {
   clip-path: inset(0 0 0 50%);
   transform-origin: right center;
 }
-.couple img {
-  object-fit: cover;
-  object-position: center top;
-}
-.couple:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 77%, #46252457 90%, #3119149c);
-}
 .lettering {
-  width: 100%;
   position: absolute;
-  top: 15%;
-  transform: translateY(-50%);
-  text-shadow: 0 2px 14px #fffaf3e6;
+  top: 27%;
+  left: 0;
+  width: 100%;
+  color: var(--wine);
+  text-shadow:
+    0 0 24px #fffcf2,
+    0 1px 4px #ffeece;
 }
-.lettering .names {
-  font-size: min(13.5dvh, 9vw, 180px);
-  line-height: 1.09;
-  margin: 1.9dvh auto 0.65dvh;
-  color: #792339;
-}
-.lettering .eyebrow,
-.lettering .city {
-  font-size: clamp(10px, 1.52dvh, 17px);
-  letter-spacing: 0.31em;
-  color: #773929;
+.cover-title {
+  font: 400 clamp(38px, min(11vw, 10svh), 92px)/1.1 var(--script);
 }
 .hint {
   position: absolute;
@@ -1002,7 +985,6 @@ form .primary {
   position: absolute;
   inset: 0;
   opacity: 0;
-  /* Fade the entire portrait into carved lotus doors before the hinge moves. */
   background: #ffedd7 url(assets/art/gates.webp) center / cover no-repeat;
 }
 #cover.opening {
@@ -1031,64 +1013,16 @@ form .primary {
 }
 @media (max-aspect-ratio: 1/1) {
   #cover {
-    --knot: 78%;
     --bow: min(21dvh, 44vw);
   }
-  .couple img {
-    object-position: 50% 12%;
-  }
-  .lettering {
-    top: 18%;
-  }
-  .lettering .names {
-    font-size: min(12.45vw, 9.3dvh);
-    line-height: 1.3;
-    margin: 1.5dvh auto 0.85dvh;
-  }
-  .lettering .city,
-  .lettering .eyebrow {
-    font-size: clamp(9px, 2.52vw, 14px);
-    letter-spacing: 0.24em;
-  }
   .hint {
-    top: calc(var(--knot) + var(--bow) * 0.47 + 1.5dvh);
+    top: calc(var(--knot) + var(--bow) * 0.54 + 2dvh);
     font-size: clamp(20px, 5.6vw, 27px);
-  }
-}
-@media (min-aspect-ratio: 59/100) and (max-aspect-ratio: 1/1) {
-  .couple img {
-    object-position: center 20%;
-  }
-  .lettering {
-    top: 16.5%;
-  }
-  .lettering .names {
-    font-size: min(11.5vw, 9.3dvh);
-  }
-}
-@media (min-aspect-ratio: 19/10) {
-  .couple img {
-    object-position: center 36%;
-  }
-  .lettering {
-    top: 14%;
-  }
-  .lettering .names {
-    font-size: 12dvh;
   }
 }
 @media (orientation: landscape) and (max-height: 600px) {
   #cover {
-    --knot: 79%;
-    --bow: 18dvh;
-  }
-  .lettering .names {
-    font-size: 12dvh;
-    margin: 1dvh 0 0.4dvh;
-  }
-  .lettering .eyebrow,
-  .lettering .city {
-    font-size: 9px;
+    --bow: 22dvh;
   }
   .hint {
     font-size: 16px;
@@ -1098,7 +1032,7 @@ form .primary {
   }
 }
 
-/* An illustrated book, with a hinged palace and a blooming paper lotus. */
+/* Ganpati Ji, the wedding portrait and a blooming paper lotus. */
 #welcome {
   --seal: min(28svh, 27vw, 332px);
   position: relative;
@@ -1111,45 +1045,52 @@ form .primary {
   background: url(assets/art/book.webp) center / 100% 100% no-repeat;
   z-index: -2;
 }
-.popup-architecture {
+.wedding-backdrop {
   position: absolute;
-  bottom: 14.5%;
-  width: min(69vw, 108svh);
-  left: 50%;
+  bottom: 9%;
+  left: 68%;
+  width: min(40vw, 62svh);
   transform: translateX(-50%);
-  perspective: 1400px;
   pointer-events: none;
   z-index: -1;
+  opacity: 0.58;
+  mask-image: radial-gradient(ellipse at 50% 49%, #000 17%, #000d 45%, transparent 71%);
 }
-.popup-architecture img {
+.wedding-backdrop img {
   width: 100%;
-  transform-origin: center bottom;
-  filter: drop-shadow(0 10px 5px #77391555);
 }
 .date-title {
   position: absolute;
-  left: 0;
-  width: 100%;
-  top: 19.5%;
-  transform: translateY(-50%);
+  inset: 7% 0 auto;
 }
-.date-title h1 {
-  font: 400 min(10svh, 8vw)/1.15 var(--script);
-  color: #8b3043;
+.ganpati {
+  width: min(20vw, 16svh);
+  height: auto;
+  margin: 0 auto 1.4svh;
+  filter: drop-shadow(0 6px 12px #9b50172c);
+}
+.date-title .names {
+  font-size: min(11.9vw, 8svh, 90px);
+  text-shadow: 0 2px 22px #fff8e9;
   outline: none;
 }
 .city {
   font-size: clamp(10px, 1.45svh, 16px);
 }
-.date-title .city {
-  margin-top: 0.8svh;
+.date-label {
+  position: absolute;
+  inset: 39% 0 auto;
+  color: var(--wine);
+  font: 400 clamp(11px, 1.7svh, 17px)/1.25 var(--caps);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
 }
 .scratch {
   pointer-events: auto;
   position: absolute;
   width: var(--seal);
   left: 50%;
-  top: 49%;
+  top: 58%;
   transform: translate(-50%, -50%);
   isolation: isolate;
 }
@@ -1258,30 +1199,21 @@ form .primary {
 }
 @media (max-aspect-ratio: 1/1) {
   #welcome {
-    --seal: min(52vw, 27svh);
+    --seal: min(49vw, 25svh);
   }
   .book-view {
     background-image: url(assets/art/book-tall.webp);
   }
-  .popup-architecture {
-    bottom: 15.3%;
-    width: min(97vw, 80svh);
-  }
-  .date-title {
-    top: 23%;
-  }
-  .date-title h1 {
-    font-size: min(13.8vw, 8svh);
-  }
-  .date-title .city {
-    font-size: clamp(9px, 2.55vw, 14px);
-    margin-top: 1.3svh;
+  .ganpati {
+    width: min(28vw, 15svh);
   }
   .scratch {
-    top: 50%;
+    top: 54%;
   }
-  .reveal-action {
-    top: 88%;
+  .wedding-backdrop {
+    bottom: 4%;
+    left: 50%;
+    width: min(75vw, 43svh);
   }
   #scratch-tip,
   #save {
@@ -1290,21 +1222,38 @@ form .primary {
   }
 }
 @media (max-height: 600px) and (orientation: landscape) {
-  .date-title {
-    top: 18%;
-  }
-  .date-title .city {
-    font-size: 9px;
-  }
   #welcome {
-    --seal: 29svh;
+    --seal: 36svh;
+  }
+  .date-title {
+    inset: 23% 50% auto 6%;
+  }
+  .ganpati {
+    width: 29svh;
+  }
+  .date-title .names {
+    font-size: 10svh;
+  }
+  .date-label {
+    inset: 21% 5% auto 51%;
+  }
+  .scratch,
+  .reveal-action {
+    left: 73%;
+  }
+  .scratch {
+    top: 50%;
+  }
+  .wedding-backdrop {
+    left: 73%;
+    width: 68svh;
   }
   .reveal-action {
-    top: 86%;
+    top: 81%;
   }
   #scratch-tip,
   #save {
-    min-height: 29px;
+    min-height: 32px;
     padding: 3px 14px;
     font-size: 15px;
   }
@@ -1312,12 +1261,47 @@ form .primary {
     display: none;
   }
 }
+.ganpati-mantra {
+  position: absolute;
+  inset: 76% 0 auto;
+  color: var(--wine);
+  font-size: clamp(21px, 3.55svh, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-shadow:
+    0 0 15px #fff9ed,
+    0 1px 3px #fff5dd;
+}
+.ganpati-flowers {
+  position: absolute;
+  top: 5%;
+  bottom: 25%;
+  left: 50%;
+  width: min(74vw, 50svh);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ganpati-flowers i {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--petal-x));
+  width: var(--petal-size);
+  aspect-ratio: 4 / 3;
+  background: url(assets/petal.svg) center / contain no-repeat;
+  opacity: 0;
+}
+.ganpati-flowers i:nth-child(3n) {
+  filter: hue-rotate(60deg) saturate(1.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ganpati-mantra {
+    top: 34.5%;
+    font-size: clamp(15px, 2.8svh, 21px);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .lettering {
     animation: drift-in 1.2s var(--ease) both;
-  }
-  .couple img {
-    animation: settle 1.75s var(--ease) both;
   }
   @keyframes drift-in {
     from {
@@ -1325,39 +1309,168 @@ form .primary {
       translate: 0 18px;
     }
   }
-  @keyframes settle {
-    from {
-      transform: scale(1.045);
-    }
+  #welcome {
+    --zoom-x: 0px;
+    --zoom-y: 35svh;
+    --zoom-scale: 2.85;
+    --devotional-duration: 6.15s;
+    outline: none;
   }
-  .unfold .popup-architecture img {
-    animation: rise 1.23s 1.33s var(--ease) both;
+  html.sealed
+    #welcome
+    :is(.date-title, .ganpati-mantra, .date-label, .scratch, .reveal-action, .down, .wedding-backdrop) {
+    visibility: hidden;
   }
-  .unfold .date-title,
-  .unfold .scratch,
-  .unfold .reveal-action,
-  .unfold .down {
-    animation: drift-in 0.88s 1.55s var(--ease) both;
-  }
-  .unfold .scratch {
-    animation-delay: 1.75s;
-  }
-  .unfold .reveal-action,
-  .unfold .down {
-    animation-delay: 1.88s;
-  }
-  @keyframes rise {
+  @keyframes ganpati-zoom {
     0% {
-      transform: rotateX(88deg);
-      opacity: 0.15;
+      opacity: 0;
+      transform: translate(var(--zoom-x), var(--zoom-y)) scale(0.9);
     }
-    68% {
-      transform: rotateX(-5deg);
+    11% {
       opacity: 1;
     }
-    100% {
-      transform: rotateX(0);
+    26%,
+    76% {
+      transform: translate(var(--zoom-x), var(--zoom-y)) scale(var(--zoom-scale));
     }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes reveal-line {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+  @keyframes reveal-control {
+    from {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+      translate: none;
+    }
+  }
+  @keyframes ganpati-mantra {
+    0% {
+      opacity: 0;
+      translate: 0 6px;
+    }
+    14%,
+    77% {
+      opacity: 1;
+      translate: none;
+    }
+    100% {
+      opacity: 0;
+      translate: 0 -30svh;
+    }
+  }
+  @keyframes ganpati-flower {
+    0% {
+      opacity: 0;
+      transform: translate3d(-8px, 0, 0) rotate(-36deg);
+    }
+    21% {
+      opacity: 0.84;
+    }
+    38% {
+      transform: translate3d(14px, 26svh, 0) rotate(48deg);
+    }
+    72% {
+      opacity: 0.76;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-11px, 65svh, 0) rotate(170deg);
+    }
+  }
+  .unfold .ganpati {
+    animation: ganpati-zoom var(--devotional-duration) var(--ease) both;
+  }
+  .unfold .ganpati-mantra {
+    animation: ganpati-mantra calc(var(--devotional-duration) - 0.85s) 0.85s var(--ease) both;
+  }
+  .unfold .ganpati-flowers i {
+    animation: ganpati-flower var(--petal-duration) var(--petal-delay) linear both;
+  }
+  .unfold .date-title .names > * {
+    animation: reveal-line 0.58s calc(var(--devotional-duration) + 0.08s) var(--ease) both;
+  }
+  .unfold .date-title .names em {
+    animation-delay: calc(var(--devotional-duration) + 0.25s);
+  }
+  .unfold .date-title .names > :last-child {
+    animation-delay: calc(var(--devotional-duration) + 0.42s);
+  }
+  .unfold .wedding-backdrop img {
+    animation: reveal-line 0.9s calc(var(--devotional-duration) + 0.69s) var(--ease) both;
+  }
+  .unfold .date-label {
+    animation: reveal-line 0.55s calc(var(--devotional-duration) + 0.96s) var(--ease) both;
+  }
+  .unfold .scratch {
+    animation: reveal-control 0.56s calc(var(--devotional-duration) + 1.26s) var(--ease) both;
+  }
+  .unfold .reveal-action {
+    animation: reveal-control 0.52s calc(var(--devotional-duration) + 1.55s) var(--ease) both;
+  }
+  .unfold .down {
+    animation: reveal-control 0.52s calc(var(--devotional-duration) + 1.74s) var(--ease) both;
+  }
+  .revealed .date-days,
+  .revealed .date small,
+  .revealed .date b,
+  .scratch.revealed ~ .reveal-action #save {
+    animation: reveal-line 0.46s var(--ease) both;
+  }
+  .date-days {
+    display: block;
+  }
+  .revealed .date small {
+    animation-delay: 0.16s;
+  }
+  .revealed .date b {
+    animation-delay: 0.32s;
+  }
+  .scratch.revealed ~ .reveal-action #save {
+    animation-delay: 0.53s;
+  }
+  .text-reveal {
+    opacity: 0;
+  }
+  .text-reveal.text-shown {
+    animation: reveal-line 0.56s var(--line-delay, 0ms) var(--ease) both;
+  }
+  .text-reveal:focus-within {
+    animation: none;
+    opacity: 1;
+  }
+  #nav[open] nav a {
+    animation: reveal-line 0.4s calc(75ms * sibling-index()) var(--ease) both;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #welcome {
+    --zoom-x: 22vw;
+    --zoom-y: 12.5svh;
+    --zoom-scale: 2.15;
+  }
+  .ganpati-mantra {
+    inset-block-start: 84%;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (prefers-reduced-motion: reduce) {
+  .ganpati-mantra {
+    inset: 68% 50% auto 6%;
   }
 }
 
@@ -1470,8 +1583,6 @@ html:not(.sealed) #petals {
   scroll-margin-top: calc(8svh - var(--chapter-space));
   --accent: #8b2949;
   --wash: #ffe5ea;
-  --left: 0%;
-  --top: 0%;
   position: relative;
   padding-inline: 6vw;
   background: radial-gradient(ellipse closest-side at 50% 53%, var(--wash), transparent 155%);
@@ -1486,18 +1597,14 @@ html:not(.sealed) #petals {
 [data-theme='cocktail'] {
   --accent: #0a513f;
   --wash: #dbeee6;
-  --left: 100%;
 }
 [data-theme='wedding'] {
   --accent: #993556;
   --wash: #ffe2ed;
-  --top: 100%;
 }
 [data-theme='reception'] {
   --accent: #721831;
   --wash: #f5dccc;
-  --top: 100%;
-  --left: 100%;
 }
 .event:last-child {
   padding-bottom: 100px;
@@ -1554,7 +1661,7 @@ html:not(.sealed) #petals {
 }
 .painting {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   perspective: 1200px;
   isolation: isolate;
 }
@@ -1564,11 +1671,12 @@ html:not(.sealed) #petals {
   inset: 0;
 }
 .scene {
-  background: url(assets/art/celebrations.webp) var(--left, 0%) var(--top, 0%) / 200% 200%;
   border: 1px solid #bb8341;
 }
-[data-theme='baraat'] .scene {
-  background: url(assets/art/baraat.webp) center/cover;
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .doors {
   display: flex;
@@ -1718,18 +1826,6 @@ html:not(.sealed) #petals {
   }
   .entered .doors i + i {
     transform: rotateY(103deg);
-  }
-  .event-text {
-    opacity: 0;
-    transform: translateY(15px);
-    transition:
-      transform 0.8s 0.29s var(--ease),
-      opacity 0.7s 0.22s;
-  }
-  .entered .event-text,
-  .event:focus-within .event-text {
-    opacity: 1;
-    transform: none;
   }
   .entered .chapter-number span {
     animation: coin 1s var(--ease);
@@ -1915,6 +2011,10 @@ html:not(.sealed) #petals {
 .family-group p {
   margin: 9px auto;
   line-height: 1.29;
+}
+.family-group:nth-child(2) p:last-child,
+.family-group:nth-child(4) p:last-child {
+  margin-top: 19px;
 }
 .family-group em {
   color: #a5672d;

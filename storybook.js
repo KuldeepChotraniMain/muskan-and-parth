@@ -1,10 +1,9 @@
-// The portraits are painted as a set. Index 2 is the separate Baraat painting.
 const themeDescriptions = [
-  'Muskan in lavender with Parth in white at the outdoor carnival',
-  'Muskan in silver grey dancing with Parth in navy blue with black lapels',
-  'Parth in a beige sherwani and maroon turban arriving on horseback',
-  'Muskan and Parth in maroon and beige exchanging garlands beneath pink and white lotuses',
-  'Muskan in a brown lehenga embroidered in gold and Parth in black at the reception',
+  'Cocktails and lawn games on a sunny resort lawn set with white and lavender flowers',
+  'An emerald cocktail bar and dance floor lit by chandeliers',
+  'Dhol drums and pink parasols welcome the Baraat in a flower-strewn courtyard',
+  'A wedding mandap of pink and white lotuses at the end of a garden aisle',
+  'Candlelit reception tables with gold details in a warmly lit ballroom',
 ]
 
 function makeChapter(article, scene, info, i) {
@@ -50,6 +49,16 @@ function sprinklePetals() {
 
 function initStorybook() {
   sprinklePetals()
+  const flowers = $('.ganpati-flowers')
+  const positions = [-31, 19, -11, 32, 7, -23, 25, -3, 15, -29, 3, 30, -17, 23, -7, -26]
+  positions.forEach((position, index) => {
+    const petal = element('i')
+    petal.style.setProperty('--petal-x', position + '%')
+    petal.style.setProperty('--petal-size', 9 + (index % 4) * 3 + 'px')
+    petal.style.setProperty('--petal-delay', 700 + index * 177 + 'ms')
+    petal.style.setProperty('--petal-duration', 2850 + (index % 5) * 170 + 'ms')
+    flowers.append(petal)
+  })
   const bloom = $('.lotus-bloom')
   for (let i = -5; i <= 5; i++) {
     const leaf = element('i')
@@ -92,7 +101,7 @@ function initStorybook() {
   })
   // Let the storybook recede as the invitation comes forward.
   const stage = $('#welcome'),
-    scenery = $('.popup-architecture')
+    scenery = $('.wedding-backdrop')
   let scheduled = false
   function recede() {
     scheduled = false

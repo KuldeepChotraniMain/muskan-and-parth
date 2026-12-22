@@ -13,7 +13,9 @@ $$('[data-person]').forEach((el) => {
   const person = invitation[el.dataset.person]
   el.textContent = person.first + ' ' + person.surname
 })
-$$('[data-names]').forEach((el) => el.append(bride.first, element('em', '', '&'), groom.first))
+$$('[data-names]').forEach((el) =>
+  el.append(element('span', '', bride.first), element('em', '', '&'), element('span', '', groom.first)),
+)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 window.scrollTo({ top: 0, behavior: 'instant' })
 initCover()
@@ -99,8 +101,13 @@ for (const ev of events) {
   article.dataset.theme = ['carnival', 'cocktail', 'baraat', 'wedding', 'reception'][ev.scene]
   article.id = article.dataset.theme
   const scene = element('div', 'scene')
-  scene.setAttribute('role', 'img')
-  scene.setAttribute('aria-label', themeDescriptions[ev.scene])
+  const photo = element('img')
+  photo.src = 'assets/themes/' + article.dataset.theme + '.webp'
+  photo.alt = themeDescriptions[ev.scene]
+  photo.loading = ev.scene === 0 ? 'eager' : 'lazy'
+  photo.width = 596
+  photo.height = 433
+  scene.append(photo)
   const info = element('div', 'event-text')
   info.append(element('p', 'day', dayLabel(ev.date)), element('h3', '', ev.title))
   if (ev.detail) info.append(element('p', 'detail', ev.detail))
@@ -362,3 +369,44 @@ const observer = new IntersectionObserver(
   { rootMargin: '0px 0px -4% 0px' },
 )
 $$('.appear').forEach((section) => observer.observe(section))
+
+// Reveal text as each line enters the viewport. Lines visible together
+// are staggered within their own section so separate cards can animate together.
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const groups = [
+    ['#blessings .paper', 'p, h2, em.flanked'],
+    ['#celebrations header, #moments header, #family header', 'p, h2'],
+    ['.event-text', 'p, h3, button'],
+    ['.venue-layout > div', 'p, h2, address, a, button'],
+    ['.family-group', 'h3, p'],
+    ['#reply > div', '#count-title, .countdown, .closing, p[data-text], .names'],
+    ['.reply-intro', 'p, h2'],
+    ['#rsvp form', 'label, legend, button.primary, #handoff, #copy-reply'],
+  ]
+  const orderedLines = new Map()
+  const textObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target)
+      visible.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      const countByGroup = new Map()
+      for (const line of visible) {
+        const group = orderedLines.get(line)
+        const count = countByGroup.get(group) || 0
+        line.style.setProperty('--line-delay', Math.min(count * 135, 1080) + 'ms')
+        line.classList.add('text-shown')
+        countByGroup.set(group, count + 1)
+        textObserver.unobserve(line)
+      }
+    },
+    { rootMargin: '0px 0px -2% 0px' },
+  )
+  for (const [selector, lines] of groups) {
+    for (const group of $$(selector)) {
+      for (const line of $$(lines, group)) {
+        line.classList.add('text-reveal')
+        orderedLines.set(line, group)
+        textObserver.observe(line)
+      }
+    }
+  }
+}

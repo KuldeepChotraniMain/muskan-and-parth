@@ -32,23 +32,13 @@
         </symbol>
       </defs>
     </svg>
-    <audio id="soundtrack" src="assets/audio/tuu.mp3" preload="metadata" loop></audio>
+    <audio id="soundtrack" src="assets/audio/wedding-music.mp3" preload="metadata" loop></audio>
     <div id="petals" aria-hidden="true"></div>
     <div id="cover" aria-label="Open your invitation">
       <div class="cover-sheet">
-        <picture class="couple">
-          <source media="(max-aspect-ratio: 1/1)" srcset="assets/art/cover-phone.webp" />
-          <img
-            src="assets/art/cover-wide.webp"
-            alt="Muskan and Parth in maroon and beige on a lotus terrace overlooking Seasons Park"
-            fetchpriority="high"
-          />
-        </picture>
         <div class="glints" aria-hidden="true"></div>
         <div class="lettering">
-          <p class="eyebrow flanked">The wedding of</p>
-          <div class="names" data-names></div>
-          <p class="city">Udaipur · Rajasthan</p>
+          <p class="cover-title">Wedding Invitation</p>
         </div>
       </div>
       <div class="ribbon">
@@ -117,21 +107,30 @@
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
         </button>
       </div>
-      <section id="welcome">
+      <section id="welcome" tabindex="-1" aria-labelledby="welcome-names">
         <div class="book-view" aria-hidden="true"></div>
-        <div class="popup-architecture" aria-hidden="true">
-          <img src="assets/art/palace.webp" alt="" />
+        <div class="wedding-backdrop" aria-hidden="true">
+          <img src="assets/art/wedding-background.webp" alt="" />
         </div>
         <div class="intro">
           <div class="date-title">
-            <h1 tabindex="-1">Save the Date</h1>
-            <p class="city">Muskan & Parth</p>
+            <img
+              class="ganpati"
+              src="assets/art/ganpati.webp"
+              width="520"
+              height="520"
+              alt="Ganpati Ji"
+            />
+            <h1 class="names" data-names id="welcome-names"></h1>
           </div>
+          <p class="ganpati-mantra">Shri Ganeshay Namah</p>
+          <div class="ganpati-flowers" aria-hidden="true"></div>
+          <h2 class="date-label">Save the Date</h2>
           <div class="scratch">
             <div class="lotus-bloom" aria-hidden="true"></div>
             <button class="heart" aria-label="Reveal our wedding dates" id="heart">
               <span class="date" aria-hidden="true"
-                >3 <em>&amp;</em> 4 <small>March</small><b>2027</b></span
+                ><span class="date-days">3 <em>&amp;</em> 4</span> <small>March</small><b>2027</b></span
               >
               <canvas width="640" height="560" id="foil"></canvas>
             </button>
@@ -165,6 +164,7 @@
           <em class="flanked">with</em>
           <h2 data-person="groom"></h2>
           <p>Grandson of <span data-text="groom.grandparents"></span></p>
+          <p>Son of <span data-text="groom.parents"></span></p>
         </div>
       </section>
 

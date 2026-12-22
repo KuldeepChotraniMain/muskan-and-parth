@@ -94,7 +94,6 @@ function initCover() {
     document.dispatchEvent(new Event('invitation-open'))
     drag = null
     cover.classList.add('opening')
-    $('#welcome').classList.add('unfold')
     const from = distance
     const start = performance.now()
     const animate = (now) => {
@@ -134,11 +133,12 @@ function initCover() {
     setTimeout(
       () => {
         cover.hidden = true
+        $('#welcome').classList.add('unfold')
         $('#invitation').inert = false
         document.documentElement.classList.remove('sealed')
-        $('h1').focus({ preventScroll: true })
+        $('#welcome').focus({ preventScroll: true })
       },
-      motion.matches ? 0 : 2650,
+      motion.matches ? 0 : 2400,
     )
   }
   pull.addEventListener('pointerdown', (e) => {
