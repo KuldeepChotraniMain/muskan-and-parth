@@ -79,7 +79,7 @@ const invitation = {
         ],
         [
           'With love and special request from',
-          'Himanshu, Anmol, Sabhya',
+          'Himanshu, Anmol, Sabhya, Piyush, Puneet',
           'Mehar - Karan Chhabra',
           'Ishika - Sahil Wadhwani',
         ],
