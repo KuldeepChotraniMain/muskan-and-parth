@@ -75,7 +75,7 @@ const invitation = {
           'Mrs. Aastha and Mr. Dheeraj Tulsija',
           'Mrs. Aarti and Mr. Suresh Chhabra',
           'Mrs. Poonam and Mr. Chandraprakash Talreja',
-          'Vinod, Gaurav, Lt. Prem (Pinky), Swaroop, Anup, Jay and Hardik',
+          'Vinod, Gaurav, Lt. Prem (Pinky), Swaroop, Anup, Jai and Hardik',
         ],
         [
           'With love and special request from',
