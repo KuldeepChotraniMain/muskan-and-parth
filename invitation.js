@@ -10,7 +10,7 @@ const invitation = {
   groom: {
     first: 'Parth',
     surname: 'Nachani',
-    parents: 'Mrs. Dhara and Mr. Bharat Lal Ji Nachani',
+    parents: 'Mrs. Dhara and Mr. Bharat Ji Nachani',
     grandparents: 'Shri Pushkar Lal Ji Nachani and Smt. Padma Devi Nachani',
   },
   invocation: 'With the blessings of Lord Ganesha',
