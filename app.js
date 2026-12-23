@@ -370,8 +370,8 @@ const observer = new IntersectionObserver(
 )
 $$('.appear').forEach((section) => observer.observe(section))
 
-// Reveal text as each line enters the viewport. Lines visible together
-// are staggered within their own section so separate cards can animate together.
+// Give each section a steady reading rhythm, including lines that enter
+// in separate observer callbacks while a guest scrolls.
 if (!motion.matches && 'IntersectionObserver' in window) {
   const groups = [
     ['#blessings .paper', 'p, h2, em.flanked'],
@@ -384,17 +384,18 @@ if (!motion.matches && 'IntersectionObserver' in window) {
     ['#rsvp form', 'label, legend, button.primary, #handoff, #copy-reply'],
   ]
   const orderedLines = new Map()
+  const nextLineAt = new WeakMap()
   const textObserver = new IntersectionObserver(
     (entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target)
       visible.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-      const countByGroup = new Map()
+      const now = performance.now()
       for (const line of visible) {
         const group = orderedLines.get(line)
-        const count = countByGroup.get(group) || 0
-        line.style.setProperty('--line-delay', Math.min(count * 135, 1080) + 'ms')
+        const startsAt = Math.max(now, nextLineAt.get(group) || 0)
+        line.style.setProperty('--line-delay', startsAt - now + 'ms')
         line.classList.add('text-shown')
-        countByGroup.set(group, count + 1)
+        nextLineAt.set(group, startsAt + 280)
         textObserver.unobserve(line)
       }
     },

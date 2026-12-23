@@ -130,10 +130,11 @@ function initCover() {
       else $('.ribbon').style.visibility = 'hidden'
     }
     if (!motion.matches) frame = requestAnimationFrame(animate)
+    // Let Ganpati Ji appear as the gates part, so the opening feels continuous.
+    setTimeout(() => $('#welcome').classList.add('unfold'), motion.matches ? 0 : 1100)
     setTimeout(
       () => {
         cover.hidden = true
-        $('#welcome').classList.add('unfold')
         $('#invitation').inert = false
         document.documentElement.classList.remove('sealed')
         $('#welcome').focus({ preventScroll: true })

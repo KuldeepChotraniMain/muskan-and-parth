@@ -1272,6 +1272,19 @@ form .primary {
     0 0 15px #fff9ed,
     0 1px 3px #fff5dd;
 }
+.ganpati-mantra::before,
+.ganpati-mantra::after {
+  content: '';
+  display: inline-block;
+  width: clamp(20px, 5vw, 60px);
+  height: 1px;
+  margin: 0 0.65em;
+  vertical-align: middle;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ganpati-mantra::after {
+  transform: scaleX(-1);
+}
 .ganpati-flowers {
   position: absolute;
   top: 5%;
@@ -1313,11 +1326,12 @@ form .primary {
     --zoom-x: 0px;
     --zoom-y: 35svh;
     --zoom-scale: 2.85;
-    --devotional-duration: 4.15s;
+    --devotional-duration: 2.25s;
+    --intro-text-start: calc(var(--devotional-duration) - 0.3s);
     outline: none;
   }
   html.sealed
-    #welcome
+    #welcome:not(.unfold)
     :is(.date-title, .ganpati-mantra, .date-label, .scratch, .reveal-action, .down, .wedding-backdrop) {
     visibility: hidden;
   }
@@ -1326,11 +1340,11 @@ form .primary {
       opacity: 0;
       transform: translate(var(--zoom-x), var(--zoom-y)) scale(0.9);
     }
-    11% {
+    14% {
       opacity: 1;
     }
-    26%,
-    76% {
+    24%,
+    43% {
       transform: translate(var(--zoom-x), var(--zoom-y)) scale(var(--zoom-scale));
     }
     100% {
@@ -1345,6 +1359,30 @@ form .primary {
     to {
       opacity: 1;
       translate: none;
+    }
+  }
+  @keyframes ink-reveal {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      clip-path: inset(-25% 115% -25% -15%);
+    }
+    to {
+      opacity: 1;
+      translate: none;
+      clip-path: inset(-25% -15% -25% -15%);
+    }
+  }
+  @keyframes text-arrive {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+      clip-path: inset(0 -12% 100% -12%);
+    }
+    to {
+      opacity: 1;
+      translate: none;
+      clip-path: inset(-20% -12% -20% -12%);
     }
   }
   @keyframes reveal-control {
@@ -1364,14 +1402,14 @@ form .primary {
       opacity: 0;
       translate: 0 6px;
     }
-    14%,
-    77% {
+    18%,
+    58% {
       opacity: 1;
       translate: none;
     }
     100% {
       opacity: 0;
-      translate: 0 -30svh;
+      translate: 0 -5svh;
     }
   }
   @keyframes ganpati-flower {
@@ -1397,34 +1435,35 @@ form .primary {
     animation: ganpati-zoom var(--devotional-duration) var(--ease) both;
   }
   .unfold .ganpati-mantra {
-    animation: ganpati-mantra calc(var(--devotional-duration) - 0.85s) 0.85s var(--ease) both;
+    animation: ganpati-mantra calc(var(--devotional-duration) - 0.2s) 0.2s var(--ease) both;
   }
   .unfold .ganpati-flowers i {
     animation: ganpati-flower var(--petal-duration) var(--petal-delay) linear both;
   }
   .unfold .date-title .names > * {
-    animation: reveal-line 0.58s calc(var(--devotional-duration) + 0.08s) var(--ease) both;
+    animation: ink-reveal 0.86s var(--intro-text-start) var(--ease) both;
   }
   .unfold .date-title .names em {
-    animation-delay: calc(var(--devotional-duration) + 0.25s);
+    animation-name: reveal-line;
+    animation-delay: calc(var(--intro-text-start) + 0.42s);
   }
   .unfold .date-title .names > :last-child {
-    animation-delay: calc(var(--devotional-duration) + 0.42s);
+    animation-delay: calc(var(--intro-text-start) + 0.84s);
   }
   .unfold .wedding-backdrop img {
-    animation: reveal-line 0.9s calc(var(--devotional-duration) + 0.69s) var(--ease) both;
+    animation: reveal-line 1.1s calc(var(--intro-text-start) + 0.35s) var(--ease) both;
   }
   .unfold .date-label {
-    animation: reveal-line 0.55s calc(var(--devotional-duration) + 0.96s) var(--ease) both;
+    animation: text-arrive 0.72s calc(var(--intro-text-start) + 1.22s) var(--ease) both;
   }
   .unfold .scratch {
-    animation: reveal-control 0.56s calc(var(--devotional-duration) + 1.26s) var(--ease) both;
+    animation: reveal-control 0.65s calc(var(--intro-text-start) + 1.5s) var(--ease) both;
   }
   .unfold .reveal-action {
-    animation: reveal-control 0.52s calc(var(--devotional-duration) + 1.55s) var(--ease) both;
+    animation: reveal-control 0.6s calc(var(--intro-text-start) + 1.8s) var(--ease) both;
   }
   .unfold .down {
-    animation: reveal-control 0.52s calc(var(--devotional-duration) + 1.74s) var(--ease) both;
+    animation: reveal-control 0.6s calc(var(--intro-text-start) + 2.05s) var(--ease) both;
   }
   .revealed .date-days,
   .revealed .date small,
@@ -1448,7 +1487,7 @@ form .primary {
     opacity: 0;
   }
   .text-reveal.text-shown {
-    animation: reveal-line 0.56s var(--line-delay, 0ms) var(--ease) both;
+    animation: text-arrive 0.72s var(--line-delay, 0ms) var(--ease) both;
   }
   .text-reveal:focus-within {
     animation: none;
