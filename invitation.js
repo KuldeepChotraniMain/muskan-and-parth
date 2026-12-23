@@ -4,7 +4,7 @@ const invitation = {
   bride: {
     first: 'Muskan',
     surname: 'Tulsija',
-    parents: 'Mrs. Varsha and Mr. Sachin Tulsija',
+    parents: 'Mrs. Varsha and Mr. Sachin Ji Tulsija',
     grandparents: 'Late Shri Mangaram Ji Tulsija and Late Smt. Laxmi Devi Tulsija',
   },
   groom: {
@@ -67,14 +67,14 @@ const invitation = {
           'Best compliments from',
           'Late Smt. Vimla Devi & Late Shri Jaypal Das Ji Tulsija',
           'Smt. Bharti Devi & Shri Rajkumar Ji Tulsija',
-          'Smt. Mala Devi & Shri Ashok Kumar Tulsija',
-          'Smt. Madhuri Devi & Late Shri Kamal Tulsija',
+          'Smt. Mala Devi & Shri Ashok Kumar Ji Tulsija',
+          'Smt. Madhuri Devi & Late Shri Kamal Ji Tulsija',
         ],
         [
           'Warm regards',
-          'Mrs. Aastha and Mr. Dheeraj Tulsija',
-          'Mrs. Aarti and Mr. Suresh Chhabra',
-          'Mrs. Poonam and Mr. Chandraprakash Talreja',
+          'Mrs. Aastha and Mr. Dheeraj Ji Tulsija',
+          'Mrs. Aarti and Mr. Suresh Ji Chhabra',
+          'Mrs. Poonam and Mr. Chandraprakash Ji Talreja',
           'Vinod, Gaurav, Lt. Prem (Pinky), Swaroop, Anup, Jai and Hardik',
         ],
         [
@@ -86,8 +86,8 @@ const invitation = {
         [
           'Love and blessings from Muskan’s maternals',
           'Smt. Kanta Devi & Lt. Shri Lalchand Ji Motwani (Neemuch)',
-          'Smt. Lavisha & Lt. Shri Raviraj Motwani',
-          'Smt. Akshara & Shri Manish Motwani',
+          'Smt. Lavisha & Lt. Shri Raviraj Ji Motwani',
+          'Smt. Akshara & Shri Manish Ji Motwani',
           'Riddhi, Saksham, Siddharth',
         ],
       ],
